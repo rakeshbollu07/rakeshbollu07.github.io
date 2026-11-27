@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio – Rakesh Bollu</title>
+<meta name="description" content="Portfolio of Rakesh Bollu: mechanism and product design in Fusion 360, with FEA and CFD. Live 3D models of a toggle clamp, a two-stage gearbox and an eYRC robot chassis.">
+<meta property="og:title" content="Rakesh Bollu, mechanical design engineer">
+<meta property="og:description" content="Mechanisms and products from first-principles calculations to Fusion 360 models. Live 3D models on the page.">
+<meta property="og:image" content="img/clamp-closed.webp">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230E2236'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23F0B43C' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23F0B43C'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <a class="mark" href="#">Rakesh Bollu</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="intro" aria-labelledby="name">
+  <h1 id="name">Portfolio <span class="who">– Rakesh Bollu</span></h1>
+  <div class="intro-body">
+    <p class="role">Mechanical design engineer working in CAD, FEA and CFD.</p>
+    <p>I take parts and mechanisms from first-principles calculations to Fusion&nbsp;360 models that are ready to print or manufacture.</p>
+    <p class="intro-actions">
+      <a class="button" href="mailto:rakeshbollu07@gmail.com">Email me</a>
+      <span class="hint">Every model below is live. Drag one to turn it.</span>
+    </p>
+  </div>
+</section>
+
+<div id="work">
+
+<!-- Toggle clamp -->
+<article class="project" id="clamp" aria-labelledby="clamp-title">
+  <div class="stage">
+    <div class="viewport" data-model="clamp" role="img" aria-label="Interactive 3D model of the toggle clamp. Use the handle angle slider to open and close it.">
+      <p class="vp-tag">Toggle_Clamp_v2, live from Fusion 360</p>
+      <p class="vp-loading">Loading model</p>
+    </div>
+    <div class="controls clamp-controls">
+      <div class="slider-row">
+        <label for="phi">Handle angle</label>
+        <input id="phi" type="range" min="0" max="90" step="0.5" value="0">
+        <button type="button" class="ghost" id="clamp-play">Open and close</button>
+      </div>
+      <dl class="readout" aria-live="polite">
+        <div><dt>Handle</dt><dd id="r-phi">0.0°</dd></div>
+        <div><dt>Arm opening</dt><dd id="r-theta">0.0°</dd></div>
+        <div><dt>Mechanical advantage</dt><dd id="r-ma">locked</dd></div>
+        <div class="wide"><dt>State</dt><dd id="r-state">Locked on the stop, 2.5° past dead centre</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="copy">
+    <p class="kind">Mechanism design, from calculation to CAD</p>
+    <h2 id="clamp-title">Horizontal toggle clamp</h2>
+    <p>A self-locking hold-down clamp for welding and machining fixtures. I wrote the requirements against a commercial benchmark (the DESTACO 225-U class), solved the four-bar linkage for force and travel, sized every pin and plate for strength, and built a fully jointed Fusion&nbsp;360 assembly driven by named parameters.</p>
+    <p>The slider runs the same linkage maths. Near closing the arm barely moves while the handle keeps turning, which is where the force multiplies: about 11× at 6° of handle angle. The handle then goes 2.5° past dead centre onto a stop pin, so the clamp locks and can’t be pushed open from the spindle.</p>
+    <table class="spec">
+      <caption>Requirements and results</caption>
+      <thead><tr><th scope="col">Requirement</th><th scope="col">Target</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Holding capacity</th><td>2,000 N min.</td><td>2,000 N, safety factor 2.15 min.</td></tr>
+        <tr><th scope="row">Locked clamp force</th><td>800 N min.</td><td>851 N</td></tr>
+        <tr><th scope="row">Hand force to close</th><td>100 N max.</td><td>81 N peak</td></tr>
+        <tr><th scope="row">Hand force to unlock</th><td>20–100 N</td><td>70 N</td></tr>
+        <tr><th scope="row">Arm opening</th><td>70° min.</td><td>73.5°</td></tr>
+        <tr><th scope="row">Handle travel</th><td>100° max.</td><td>90°</td></tr>
+        <tr><th scope="row">Over-centre lock</th><td>2.0–3.25°</td><td>2.5°</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Links 26, 22 and 22&nbsp;mm; 70&nbsp;mm arm and 100&nbsp;mm handle. Pins Ø10&nbsp;mm at the main pivot and Ø8&nbsp;mm elsewhere, all in double shear. Steel plates on a bent-sheet base with 4&nbsp;×&nbsp;M6 mounting holes. 28 parts including standard fasteners and E-clips.</p>
+  </div>
+  <figure class="renders">
+    <img src="img/clamp-closed.webp" alt="Toggle clamp closed, rendered in Fusion 360" width="1100" height="607" loading="lazy">
+    <img src="img/clamp-open.webp" alt="Toggle clamp fully open with the arm raised" width="805" height="940" loading="lazy">
+    <figcaption>Closed and fully open, rendered in Fusion 360.</figcaption>
+  </figure>
+</article>
+
+<!-- Gearbox -->
+<article class="project" id="gearbox" aria-labelledby="gearbox-title">
+  <div class="stage">
+    <div class="viewport" data-model="gearbox" role="img" aria-label="Interactive 3D model of the two-stage gearbox with its gears turning.">
+      <p class="vp-tag">2-Stage_Gearbox, live from Fusion 360</p>
+      <p class="vp-loading">Loading model</p>
+    </div>
+    <div class="controls">
+      <div class="button-row">
+        <button type="button" class="ghost" id="gb-play" aria-pressed="true">Pause</button>
+        <button type="button" class="ghost" id="gb-cover" aria-pressed="false">Show cover</button>
+      </div>
+      <dl class="readout" aria-live="off">
+        <div><dt>Input shaft</dt><dd id="r-in">0°</dd></div>
+        <div><dt>Idler</dt><dd id="r-idler">0°</dd></div>
+        <div><dt>Output shaft</dt><dd id="r-out">0°</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="copy">
+    <p class="kind">Power transmission, designed for FDM printing</p>
+    <h2 id="gearbox-title">Two-stage spur gearbox</h2>
+    <p>A coaxial 9:1 reduction built from two 3:1 spur stages. Input and output share one axis; an idler shaft carries the compound 36- and 12-tooth pair. Fits, clearances and backlash are set by named parameters, so the whole box can be retuned from one table for a different printer.</p>
+    <p>The gears in the model are linked the same way they are in Fusion: one full turn of the input gives a ninth of a turn at the output.</p>
+    <table class="spec">
+      <caption>Specification</caption>
+      <tbody>
+        <tr><th scope="row">Reduction</th><td>9:1, two 3:1 stages</td></tr>
+        <tr><th scope="row">Gears</th><td>Spur, module 1.5, 12T pinion to 36T gear</td></tr>
+        <tr><th scope="row">Centre distance</th><td>36.2 mm (36.0 nominal + 0.2 for about 0.15 mm backlash)</td></tr>
+        <tr><th scope="row">Shafts</th><td>Ø5 mm D-shaft in a Ø5.1 mm gear bore</td></tr>
+        <tr><th scope="row">Bearings</th><td>Ø16.2 mm seats for 625ZZ</td></tr>
+        <tr><th scope="row">Fasteners</th><td>M3, Ø3.4 mm clearance (ISO 273 medium)</td></tr>
+        <tr><th scope="row">Envelope</th><td>114.8 × 72.0 × 79.5 mm</td></tr>
+        <tr><th scope="row">Material</th><td>PLA by FDM, 169 g</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="renders three">
+    <img src="img/gearbox-internal.webp" alt="Gearbox with the cover removed, showing both gear stages" width="1041" height="1100" loading="lazy">
+    <img src="img/gearbox-closed.webp" alt="Closed gearbox with input and output shafts on one axis" width="989" height="1100" loading="lazy">
+    <img src="img/gearbox-plan.webp" alt="Plan view of the open gearbox" width="1100" height="714" loading="lazy">
+    <figcaption>Cover off, closed, and in plan with input and output on one axis.</figcaption>
+  </figure>
+</article>
+
+<!-- eYRC -->
+<article class="project" id="eyrc" aria-labelledby="eyrc-title">
+  <div class="stage">
+    <div class="viewport" data-model="eyrc" role="img" aria-label="Interactive 3D model of the eYRC robot chassis and PCB stand.">
+      <p class="vp-tag">eYRC chassis v35 and PCB stand v14</p>
+      <p class="vp-loading">Loading model</p>
+    </div>
+    <div class="controls">
+      <div class="button-row">
+        <button type="button" class="ghost" id="ey-lift" aria-pressed="false">Lift the shell</button>
+      </div>
+      <p class="control-note">The PCB stand is shown beside the chassis.</p>
+    </div>
+  </div>
+  <div class="copy">
+    <p class="kind">Robotics, e-Yantra Robotics Competition 2023–24, IIT Bombay</p>
+    <h2 id="eyrc-title">Holonomic robot chassis</h2>
+    <p>For the Hologlyph Bots theme our team built three holonomic-drive robots steered by an overhead camera. I designed the modular, 3D-printed chassis: tolerance fits and sliders so it goes together and comes apart quickly, and print settings tuned for strength and weight. We finished <strong>4th in the all-India finals out of 398 participants</strong>.</p>
+    <p>The hexagonal base has three wheel bays at 120° for the holonomic drive, with locating posts and ribs in the floor. A flared shell closes over it, and a separate stand carries the PCB on three C-section rails.</p>
+    <table class="spec">
+      <caption>Specification</caption>
+      <tbody>
+        <tr><th scope="row">Assembled size</th><td>192 × 170 × 115 mm</td></tr>
+        <tr><th scope="row">Base</th><td>57.5 mm tall, three bays at 120°</td></tr>
+        <tr><th scope="row">Shell</th><td>72.5 mm tall, 15 mm overlap onto the base</td></tr>
+        <tr><th scope="row">PCB stand</th><td>Ø130 × 60 mm</td></tr>
+        <tr><th scope="row">Iterations</th><td>35 chassis revisions, 14 stand revisions</td></tr>
+        <tr><th scope="row">Made by</th><td>FDM 3D printing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="renders three">
+    <img src="img/eyrc-base.webp" alt="Hexagonal chassis base" width="1100" height="847" loading="lazy">
+    <img src="img/eyrc-shell.webp" alt="Flared top shell with a recessed front panel" width="1100" height="899" loading="lazy">
+    <img src="img/eyrc-stand.webp" alt="Round PCB stand with three rails" width="1100" height="842" loading="lazy">
+    <figcaption>Base, shell and PCB stand.</figcaption>
+  </figure>
+</article>
+
+<!-- Upwork client -->
+<article class="project client" id="client" aria-labelledby="client-title">
+  <div class="stage">
+    <blockquote class="review">
+      <p class="stars" aria-label="Rated 5.0 out of 5">★★★★★ <span>5.0</span></p>
+      <p>“Rakesh’s work was brilliant and delivered the work was even better than expected. Excellent communication skills and on time delivery.”</p>
+      <footer>Client review on Upwork, December 2024</footer>
+    </blockquote>
+    <ul class="endorse" aria-label="Endorsed by the client for">
+      <li>Committed to Quality</li>
+      <li>Clear Communicator</li>
+      <li>Reliable</li>
+    </ul>
+  </div>
+  <div class="copy">
+    <p class="kind">Client project on Upwork</p>
+    <h2 id="client-title">CAD for a 3D‑printed prototype</h2>
+    <p>The client had a concept and its documentation ready and needed it turned into accurate 3D models for printing a prototype. I modelled it in Fusion&nbsp;360 to their specifications and tolerances and delivered in nine days, from 5 to 14 December 2024.</p>
+    <p>The design belongs to the client, so the files and images stay private.</p>
+    <table class="spec">
+      <caption>Job</caption>
+      <tbody>
+        <tr><th scope="row">Scope</th><td>Concept and documents to print-ready 3D models</td></tr>
+        <tr><th scope="row">Software</th><td>Autodesk Fusion 360</td></tr>
+        <tr><th scope="row">Output</th><td>Printable 3D models of the prototype</td></tr>
+        <tr><th scope="row">Delivered</th><td>On time, 14 December 2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+</div>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div class="about-body">
+    <p>I’m a product engineer at Without by Ashaya in Pune. I design injection-moulded products, including snap-fits, sliding mechanisms and interlocking parts, and prototype them with FDM and SLA printing. I also used ANSYS to optimise the grid structure of compression-moulded tiles made from waste materials.</p>
+    <p>Before that I built a self-balancing uniwheel robot at IIT Bombay, simulated thermal energy storage at IIT Delhi, and designed the drivetrain for our Formula Student EV team.</p>
+  </div>
+  <ol class="timeline" aria-label="Experience and education, newest first">
+    <li><span class="when">2025–now</span><span class="what">Product engineer, Without by Ashaya, Pune</span></li>
+    <li><span class="when">2024</span><span class="what">B.Tech Mechanical Engineering, BIT Mesra, CGPA 8.23</span></li>
+    <li><span class="when">2024</span><span class="what">Summer intern, IIT Bombay: uniwheel balancing robot with LQR and PID control</span></li>
+    <li><span class="when">2023–24</span><span class="what">eYRC finalist, 4th all-India, e-Yantra, IIT Bombay</span></li>
+    <li><span class="when">2023</span><span class="what">Summer intern, IIT Delhi: heat storage simulation in ANSYS and COMSOL</span></li>
+    <li><span class="when">2021–23</span><span class="what">Drivetrain engineer, Team Srijan Formula Student EV</span></li>
+  </ol>
+  <dl class="tools">
+    <div><dt>CAD</dt><dd>Fusion 360 (primary), SolidWorks, engineering drawings, tolerance analysis</dd></div>
+    <div><dt>Simulation</dt><dd>FEA and CFD in ANSYS, COMSOL Multiphysics, MATLAB</dd></div>
+    <div><dt>Making</dt><dd>FDM and SLA printing, injection and compression moulding, DFM and DFA</dd></div>
+  </dl>
+  <p class="pub">Published: <a href="https://iopscience.iop.org/article/10.1088/1742-6596/2856/1/012013">Deformation and enclosed volume change of an axisymmetric dielectric elastomer membrane pump</a>, Journal of Physics: Conference Series.</p>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Have a part or mechanism to design?</h2>
+  <p>Send a sketch, a photo or a few lines about what it needs to do. Ask for my resume in the same email.</p>
+  <p class="email-line"><a href="mailto:rakeshbollu07@gmail.com">rakeshbollu07@gmail.com</a></p>
+</section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
